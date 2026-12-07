@@ -342,7 +342,24 @@ footer .credit { max-width: 32rem; text-align: right; }
 }
 .photo-dots button[aria-current="true"] { background: var(--ink); }
 
+.term-preview {
+  display: flex;
+  align-items: flex-start;
+  aspect-ratio: 4 / 3;
+  padding: 1.2rem 1.4rem;
+  font: 2.6rem/1 "VT323", ui-monospace, Menlo, monospace;
+  color: #5cff7a;
+  text-decoration: none;
+  text-shadow: 0 0 4px rgba(92,255,122,.5), 0 0 14px rgba(92,255,122,.4);
+  background: #020a03 repeating-linear-gradient(to bottom, rgba(0,0,0,.3) 0 1px, transparent 1px 3px);
+  border-bottom: 2.5px solid var(--ink);
+}
+.term-preview span { animation: blink 1.05s steps(1) infinite; }
+.term-preview:hover { color: #9dffaf; }
+@keyframes blink { 50% { opacity: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
+  .term-preview span { animation: none; }
   html { scroll-behavior: auto; }
   .down { animation: none; }
   .np-bars i { animation: none; transform: scaleY(.6); }

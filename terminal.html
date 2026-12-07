@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="JoshDOS - a little terminal thing on my site">
+  <title>JoshDOS</title>
+  <link rel="icon" href="icon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="terminal.css" />
+</head>
+<body>
+<main class="screen" id="screen">
+  <a class="exit" href="index.html">[ exit ]</a>
+
+  <div class="glass">
+    <div id="out" class="out" role="log" aria-live="polite"></div>
+    <div class="line"><span id="prompt">C:\&gt;</span><span id="typed"></span><span class="cur"></span></div>
+  </div>
+  <input id="in" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type a command">
+</main>
+  <script src="terminal.js"></script>
+</body>
+</html>
