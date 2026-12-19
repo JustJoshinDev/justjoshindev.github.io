@@ -117,27 +117,26 @@
 
   <footer>
     <p>© 2026 Josh Parker. All rights reserved.</p>
-    <p class="credit">Built with help from claude.ai, which wrote all of the JavaScript and CSS outside THE VAULT. All of the HTML is my own.</p>
+    <p class="credit">Built with help from claude.ai, which wrote most of the JavaScript and CSS outside THE VAULT. All of the HTML is my own.</p>
   </footer>
 
   <script src="nowplaying.js"></script>
   <script>
-    (function () {
-      var links = document.querySelectorAll(".topbar .links a");
-      var sections = document.querySelectorAll("main section");
-      if (!("IntersectionObserver" in window)) return;
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          links.forEach(function (a) {
-            var on = a.getAttribute("href") === "#" + e.target.id;
-            a.classList.toggle("active", on);
-            if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
-          });
-        });
-      }, { rootMargin: "-45% 0px -50% 0px" });
-      sections.forEach(function (s) { io.observe(s); });
-    })();
+    const navLinks = document.querySelectorAll('.topbar .links a')
+
+    const navWatcher = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        navLinks.forEach(link => {
+          const active = link.hash === '#' + entry.target.id
+          link.classList.toggle('active', active)
+          if (active) link.setAttribute('aria-current', 'true')
+          else link.removeAttribute('aria-current')
+        })
+      }
+    }, { rootMargin: '-45% 0px -50% 0px' })
+
+    document.querySelectorAll('main section').forEach(section => navWatcher.observe(section))
   </script>
 </body>
 </html>
